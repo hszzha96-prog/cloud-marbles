@@ -167,9 +167,16 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 <div class="dlg" id="fin" hidden style="place-items:end center;background:none"><div style="padding:14px 24px 18px"><h2 style="font-size:40px">弹珠街保住了！</h2><p>五场比赛全部打完。回去可以换战机、换伙伴，再挑战更高的难度。</p><div class="bt"><button class="go d" id="home">回弹珠街</button></div></div></div>
 <div class="dlg" id="load"><div><h2>云上弹珠</h2><p id="lm">热气球充气中……</p></div></div>
 
+<script>
+// 加载失败时说清楚原因，不要一直停在加载画面
+addEventListener('error', e => {
+  if (globalThis.YS) return; const t = document.getElementById('lm'); let gl = null; try { gl = document.createElement('canvas').getContext('webgl2'); } catch (x) {}
+  t.textContent = !gl ? '这个浏览器打不开 3D 画面。请换电脑上的 Chrome、Edge 或 Safari，或者在浏览器设置里打开“硬件加速”再刷新。' : '有文件没加载成功，请刷新页面再试一次。';
+}, true);
+</script>
 <script src="vendor/three.min.js"></script>
-<script src="art.js?v=2.1.0"></script>
-<script src="stages.js?v=2.1.0"></script>
-<script src="game.js?v=2.1.0"></script>
+<script src="art.js?v=2.1.1"></script>
+<script src="stages.js?v=2.1.1"></script>
+<script src="game.js?v=2.1.1"></script>
 </body>
 </html>
